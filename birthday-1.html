@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Birthday 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose: #f472b6;
+  --deep: #db2777;
+  --purple: #a78bfa;
+  --cream: #fff9f5;
+  --gold: #f59e0b;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ============================
+   LOCK SCREEN
+============================ */
+#lock {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(160deg, #1a0a14, #2d0f28, #150f2e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.8s, transform 0.8s;
+}
+#lock.hide {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+/* stars */
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: blink 3s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+
+/* glow blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.2;
+  animation: blobMove 9s ease-in-out infinite;
+}
+.b1 { width:350px;height:350px;background:#f472b6;top:-80px;right:-80px;animation-delay:0s; }
+.b2 { width:280px;height:280px;background:#a78bfa;bottom:-60px;left:-60px;animation-delay:4s; }
+@keyframes blobMove {
+  0%,100% { transform: translate(0,0); }
+  50%      { transform: translate(15px,-20px); }
+}
+
+.lock-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.icon-ring {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(244,114,182,0.5);
+  background: rgba(244,114,182,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem;
+  margin-bottom: 14px;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(244,114,182,0.4); }
+  50%      { box-shadow: 0 0 0 14px rgba(244,114,182,0); }
+}
+
+.lock-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  color: #fce7f3;
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  text-shadow: 0 0 30px rgba(244,114,182,0.5);
+}
+.lock-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(252,231,243,0.5);
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* dots */
+.dots-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(244,114,182,0.6);
+  background: transparent;
+  transition: all 0.15s;
+}
+.dot.on {
+  background: #f472b6;
+  border-color: #f472b6;
+  transform: scale(1.25);
+  box-shadow: 0 0 8px rgba(244,114,182,0.8);
+}
+
+/* hint */
+.hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: rgba(167,139,250,0.8);
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 30px;
+  background: rgba(167,139,250,0.07);
+  line-height: 1.6;
+}
+
+/* KEYPAD — the most important part */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 290px;
+}
+
+/* Each button: BIG, simple, inline onclick */
+.btn {
+  height: 60px;
+  background: rgba(255,255,255,0.09);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  color: #fce7f3;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  /* NO cursor:none — critical for touch */
+  cursor: pointer;
+  /* touch-action stops 300ms delay */
+  touch-action: manipulation;
+  /* no callout on long press */
+  -webkit-touch-callout: none;
+  user-select: none;
+  /* tap highlight color */
+  -webkit-tap-highlight-color: rgba(244,114,182,0.3);
+  transition: background 0.1s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* width 100% to fill grid cell */
+  width: 100%;
+}
+.btn:active {
+  background: rgba(244,114,182,0.4) !important;
+  transform: scale(0.92);
+}
+.ghost { visibility: hidden; }
+
+/* wrong message */
+.wrong {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #fb7185;
+  text-align: center;
+  min-height: 22px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.wrong.show { opacity: 1; }
+
+/* shake */
+@keyframes shake {
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-10px);}
+  40%{transform:translateX(10px);}
+  60%{transform:translateX(-7px);}
+  80%{transform:translateX(7px);}
+}
+.shake { animation: shake 0.4s ease; }
+
+/* bloom */
+#bloom {
+  position: fixed; inset: 0; z-index: 10000;
+  pointer-events: none; display: flex;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.1s;
+}
+#bloom.go { opacity: 1; }
+#bloom .circle {
+  width: 0; height: 0; border-radius: 50%;
+  background: radial-gradient(circle, #fff0f7, #f472b6 50%, transparent 72%);
+}
+#bloom.go .circle {
+  transition: width 0.85s cubic-bezier(0.2,1,0.3,1), height 0.85s cubic-bezier(0.2,1,0.3,1), opacity 0.6s ease 0.35s;
+  width: 300vmax; height: 300vmax; opacity: 0;
+}
+
+
+/* ============================
+   MAIN SITE
+============================ */
+#site {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.4s;
+}
+#site.show { opacity: 1; }
+
+/* floating hearts */
+.hc { position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden; }
+.h  { position:absolute;bottom:-50px;animation:rise linear infinite;opacity:0; }
+@keyframes rise {
+  0%   { transform:translateY(0) rotate(0deg);opacity:0; }
+  10%  { opacity:.8; }
+  90%  { opacity:.4; }
+  100% { transform:translateY(-110vh) rotate(360deg);opacity:0; }
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg,#fff0f7,#fce7f3 50%,#ede9fe);
+  overflow: hidden; text-align: center; padding: 2rem;
+}
+.orb { position:absolute;border-radius:50%;opacity:0.13;animation:flt 6s ease-in-out infinite; }
+.o1{width:420px;height:420px;background:var(--rose);top:-130px;right:-90px;}
+.o2{width:300px;height:300px;background:var(--purple);bottom:-70px;left:-70px;animation-delay:2s;}
+.o3{width:170px;height:170px;background:var(--gold);top:40%;left:9%;animation-delay:4s;}
+@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-22px);}}
+
+.htag { font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--deep);opacity:0;animation:fup .8s ease forwards .3s;margin-bottom:1rem; }
+.htitle { font-family:'Great Vibes',cursive;font-size:clamp(3rem,11vw,7rem);color:var(--deep);line-height:1.1;opacity:0;animation:fup 1s ease forwards .6s;text-shadow:2px 4px 18px rgba(219,39,119,.2); }
+.hsub { font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,3vw,1.6rem);font-style:italic;color:#9d4e7a;opacity:0;animation:fup 1s ease forwards .9s;margin-top:.4rem; }
+.hname{ font-family:'Great Vibes',cursive;font-size:clamp(2rem,7vw,4.2rem);color:var(--purple);opacity:0;animation:fup 1s ease forwards 1.2s;margin-top:.2rem; }
+.sarrow{ position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);opacity:0;animation:fup 1s ease forwards 2s;display:flex;flex-direction:column;align-items:center;gap:.4rem;color:#c4789a;font-size:.72rem;letter-spacing:.2em; }
+.sdot{ width:6px;height:6px;background:var(--rose);border-radius:50%;animation:sdrop 1.5s ease-in-out infinite; }
+@keyframes sdrop{0%,100%{transform:translateY(0);opacity:1;}50%{transform:translateY(8px);opacity:.3;}}
+@keyframes fup{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTIONS */
+section { position:relative;z-index:1; }
+.label { font-size:.73rem;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--deep);margin-bottom:.8rem;opacity:0;transition:opacity .6s,transform .6s;transform:translateY(16px); }
+.title { font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,6vw,4rem);color:var(--deep);margin-bottom:.9rem;opacity:0;transition:opacity .8s .2s,transform .8s .2s;transform:translateY(16px); }
+.body  { font-family:'Cormorant Garamond',serif;font-size:clamp(.95rem,2.4vw,1.18rem);color:#6b3a57;line-height:1.9;max-width:580px;margin:0 auto;opacity:0;transition:opacity .8s .4s,transform .8s .4s;transform:translateY(16px); }
+.vis .label,.vis .title,.vis .body{opacity:1;transform:translateY(0);}
+
+/* REASONS */
+#reasons{padding:5rem 1.5rem;background:white;text-align:center;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;max-width:840px;margin:2.5rem auto 0;}
+.card{background:linear-gradient(135deg,#fff0f7,#fce7f3);border-radius:18px;padding:1.7rem 1.3rem;opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s;border:1px solid rgba(244,114,182,.18);}
+.card.vis{opacity:1;transform:translateY(0);}
+.ci{font-size:2.2rem;margin-bottom:.6rem;}
+.ct{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--deep);margin-bottom:.4rem;font-style:italic;}
+.cx{font-size:.85rem;color:#9d4e7a;line-height:1.7;}
+
+/* MEMORIES */
+#memories{padding:5rem 1.5rem;background:linear-gradient(180deg,#fff0f7,#ede9fe);text-align:center;}
+.tl{max-width:600px;margin:2.5rem auto 0;position:relative;}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--rose),var(--purple));transform:translateX(-50%);}
+.mi{display:flex;gap:1.2rem;align-items:flex-start;margin-bottom:2rem;opacity:0;transform:translateX(-24px);transition:opacity .7s,transform .7s;}
+.mi:nth-child(even){flex-direction:row-reverse;transform:translateX(24px);}
+.mi.vis{opacity:1;transform:translateX(0);}
+.mdot{min-width:40px;height:40px;background:white;border:3px solid var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:1;flex-shrink:0;}
+.mbox{background:white;border-radius:14px;padding:1rem 1.2rem;text-align:left;box-shadow:0 4px 16px rgba(167,139,250,.14);flex:1;}
+.mbox h3{font-family:'Cormorant Garamond',serif;font-size:1.02rem;color:var(--deep);font-style:italic;margin-bottom:.22rem;}
+.mbox p{font-size:.84rem;color:#9d4e7a;line-height:1.7;}
+
+/* LETTER */
+#letter{padding:5rem 1.5rem;background:white;text-align:center;}
+.lcard{max-width:640px;margin:2rem auto 0;background:linear-gradient(135deg,#fffbf7,#fff0f7);border-radius:22px;padding:2.3rem;border:1px solid rgba(244,114,182,.2);box-shadow:0 16px 50px rgba(219,39,119,.07);position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s;}
+.lcard.vis{opacity:1;transform:translateY(0);}
+.lcard::before{content:'❝';position:absolute;top:.7rem;left:1.2rem;font-size:4rem;color:rgba(244,114,182,.1);font-family:serif;line-height:1;}
+.lt{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.3vw,1.22rem);color:#6b3a57;line-height:2;font-style:italic;}
+.lsign{margin-top:1.6rem;font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--deep);}
+
+/* CAKE */
+#cake{padding:4.5rem 1.5rem;text-align:center;background:linear-gradient(135deg,#ede9fe,#fce7f3);}
+.cake{font-size:5rem;display:block;animation:cakeAnim 2s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(219,39,119,.3));margin:1.2rem 0;}
+@keyframes cakeAnim{0%,100%{transform:scale(1) rotate(-3deg);}50%{transform:scale(1.08) rotate(3deg);}}
+.wbtn{display:inline-block;margin-top:1.2rem;padding:.85rem 2rem;background:linear-gradient(135deg,var(--rose),var(--purple));color:white;border:none;border-radius:50px;font-family:'Quicksand',sans-serif;font-weight:600;font-size:.93rem;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 26px rgba(244,114,182,.4);transition:transform .2s;}
+.wbtn:active{transform:scale(.96);}
+.wmsg{margin-top:1.2rem;font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--deep);opacity:0;transform:scale(.7);transition:opacity .5s,transform .5s;}
+.wmsg.show{opacity:1;transform:scale(1);}
+
+/* FOOTER */
+footer{padding:2.5rem 1.5rem;text-align:center;background:white;border-top:1px solid rgba(244,114,182,.12);}
+footer p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#c4789a;font-size:.92rem;}
+.hbeat{animation:hb 1.2s ease-in-out infinite;display:inline-block;}
+@keyframes hb{0%,100%{transform:scale(1);}14%{transform:scale(1.3);}28%{transform:scale(1);}42%{transform:scale(1.2);}56%{transform:scale(1);}}
+
+/* confetti */
+.cf{position:fixed;top:-12px;pointer-events:none;z-index:8000;animation:cffall linear forwards;}
+@keyframes cffall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+@media(max-width:480px){
+  .tl::before{left:20px;}
+  .mi,.mi:nth-child(even){flex-direction:row;transform:translateX(-16px);}
+}
+</style>
+</head>
+<body>
+
+<!-- floating hearts bg -->
+<div class="hc" id="hc"></div>
+
+<!-- bloom overlay -->
+<div id="bloom"><div class="circle"></div></div>
+
+<!-- =====================
+     LOCK SCREEN
+===================== -->
+<div id="lock">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="lock-box">
+    <div class="icon-ring">💌</div>
+    <h1 class="lock-title">Tumchyasathi kahi tr<br>special aha…</h1>
+    <p class="lock-sub">Tera secret code taak ani gift ughaD</p>
+
+    <div class="dots-row" id="dotsRow">
+      <div class="dot" id="d0"></div>
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+
+
+
+    <!-- Each button has direct inline onclick — most reliable in any WebView -->
+    <div class="keypad">
+      <button class="btn" onclick="pressKey('1')">1</button>
+      <button class="btn" onclick="pressKey('2')">2</button>
+      <button class="btn" onclick="pressKey('3')">3</button>
+      <button class="btn" onclick="pressKey('4')">4</button>
+      <button class="btn" onclick="pressKey('5')">5</button>
+      <button class="btn" onclick="pressKey('6')">6</button>
+      <button class="btn" onclick="pressKey('7')">7</button>
+      <button class="btn" onclick="pressKey('8')">8</button>
+      <button class="btn" onclick="pressKey('9')">9</button>
+      <button class="btn ghost" disabled></button>
+      <button class="btn" onclick="pressKey('0')">0</button>
+      <button class="btn" onclick="pressDel()">⌫</button>
+    </div>
+
+    <div class="wrong" id="wrongMsg">Chukicha code aha ga 💔 Parat try kar!</div>
+  </div>
+</div>
+
+<!-- =====================
+     MAIN SITE
+===================== -->
+<div id="site">
+
+  <section id="hero">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <p class="htag">✨ Aaj tumcha khaas divas aha ✨</p>
+    <h1 class="htitle">Happy Birthday</h1>
+    <p class="hsub">Majhya jagatil sarvaat sundar vyaktila</p>
+    <div class="hname" id="hname">Majhi Bayko 💝</div>
+    <div class="sarrow"><span>Khali scroll kar</span><div class="sdot"></div></div>
+  </section>
+
+  <section id="reasons">
+    <p class="label">Kahi khaas kaarne</p>
+    <h2 class="title">Tumhi, Majhya Sarvsva Ka Aahat</h2>
+    <p class="body">Roz tumchyavar ankhi jaast prem hota. Tumhi majhyasathi kiti mahatvachi aha he shabdaat saangana konse he aha, pan ha ek chotasa prayatna aha.</p>
+    <div class="grid">
+      <div class="card"><div class="ci">😊</div><div class="ct">Tumcha Hasya</div><p class="cx">Tumhi hasla ki sagla jag sundar vatat, man aanandane bharun jaata.</p></div>
+      <div class="card"><div class="ci">🧠</div><div class="ct">Tumchi Buddhimatta</div><p class="cx">Tumchya vichaaranni mala nehmiach thakk kelay, tumhi kharch khup hushar aha.</p></div>
+      <div class="card"><div class="ci">💪</div><div class="ct">Tumchi Taakat</div><p class="cx">Konse he prasangaatahi tumhi na ghabarta sagla sahan kartat, he pahun abhimaan vaatato.</p></div>
+      <div class="card"><div class="ci">🌸</div><div class="ct">Tumcha Swabhaav</div><p class="cx">Tumchya manaacha motepana ani premal swabhaav mala khup aavadato.</p></div>
+      <div class="card"><div class="ci">😄</div><div class="ct">Tumcha Khedna</div><p class="cx">Tumcha hasana aikala ki majhya saghlya chinta door hotaat, ha aavaaz jagat sarvaat god aha.</p></div>
+      <div class="card"><div class="ci">🫶</div><div class="ct">Fakt Tumhi</div><p class="cx">Tumchyaatli pratyek goshta, pratyek savay — sagla majhyasathi perfect aha.</p></div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <p class="label">Aapli god aathvan</p>
+    <h2 class="title">Japlelele Kshan</h2>
+    <p class="body">Tumchyasobatchi pratyek aathvan majhya manat kaymachi korali geli aha.</p>
+    <div class="tl">
+      <div class="mi"><div class="mdot">✨</div><div class="mbox"><h3>Aapli Pahili Bhet</h3><p>Teva maahit navhata, pan tya kshanapasun sagla badlun gela. Majha man tevach saangat hota ki tumhi khaas aahat.</p></div></div>
+      <div class="mi"><div class="mdot">🌙</div><div class="mbox"><h3>Raatrichya Gappa</h3><p>Raatri ushiraaparyant bolat rahana — ya aathvani majhyasathi sarvaat javalchya ahat.</p></div></div>
+      <div class="mi"><div class="mdot">🌊</div><div class="mbox"><h3>Ekatr Keleli Dhamaal</h3><p>Tumhi sobat asla ki kuthlahi jaaga ghar vaatate, pratyek kshan sundar vaatato.</p></div></div>
+      <div class="mi"><div class="mdot">🫂</div><div class="mbox"><h3>Shaant Divas</h3><p>Kahich na karta fakt tumchyajaval asana — tya sadhya kshanaamadhyech khup aanand asato.</p></div></div>
+      <div class="mi"><div class="mdot">💫</div><div class="mbox"><h3>Aatta Ha Kshan</h3><p>Aaj tujhya vaadhdivashi ekach saangaychay — tumhi majhyasathi kiti mahatvachi aha he shabdaat maandta yet nahi.</p></div></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <p class="label">Manatun tumchyasathi</p>
+    <h2 class="title">Majhya Manatla Patra</h2>
+    <div class="lcard" id="lcard">
+      <p class="lt">
+        Majhi Pilu,<br><br>
+        Aaj tumcha vaadhdivas aha ani mala ekach saangaychay —
+        tu majhya aayushyaat aalis ti sarvaat sundar goshta aha. Fakt aajach nahi, roz tumhi mala he jaanvun deta.
+        <br><br>
+        Tumhi sobat asla ki sadhya goshtihi khaas vaataat. Tumchyamule mi jaast hasato, moti swapna pahato,
+        ani itkya khol prem karto je mala kadhi shakya vatla navhata.
+        <br><br>
+        Ha vaadhdivas tumhala titkach aanand devo jitkya aanand tumhi mala roz deta.
+        Tumhala ya jagaatla sagla prem, sagla aanand ani sagla changla milav.
+        <br><br>
+        Vaadhdivasa chya khup khup shubhechha, Majhi god kaju katli. Tumhi, nehmiach mazhi aha. 🌸
+      </p>
+      <p class="lsign">Tumchaach Kaymcha 💞</p>
+    </div>
+  </section>
+
+  <section id="cake">
+    <p class="label">Iccha maagoon ghe</p>
+    <h2 class="title">Menbatya Vighav!</h2>
+    <span class="cake" id="cakeEmoji">🎂</span>
+    <p class="body" style="opacity:1;transform:none;">Dole band kar, ek iccha maag — mi pan tumchyasathi saghlya changlya goshti maagto aha.</p>
+    <br>
+    <button class="wbtn" onclick="makeWish()">🕯️ Iccha Maag!</button>
+    <div class="wmsg" id="wmsg">Tumchi iccha taaraanparyant pohochli! 🌟✨ Tumchyavar khup prem aha!</div>
+  </section>
+
+  <footer>
+    <p>Khup <span class="hbeat">❤️</span> premane banavalay, fakt tumchyasathi.</p>
+    <p style="margin-top:.5rem;font-size:.8rem;">Vaadhdivasa chya shubhechha, majhya Pilu. Aaj ani nehmiach. 🌸</p>
+  </footer>
+
+</div><!-- /site -->
+
+<script>
+// ── CHANGE THESE ──
+var CODE = '0806';
+var NAME = 'Pilu';
+// ─────────────────
+
+document.getElementById('hname').textContent = 'Majhi Bayko 💝';
+
+var entered = '';
+
+function pressKey(n) {
+  if (entered.length >= 4) return;
+  entered += n;
+  paintDots();
+  document.getElementById('wrongMsg').classList.remove('show');
+  if (entered.length === 4) {
+    setTimeout(check, 300);
+  }
+}
+
+function pressDel() {
+  entered = entered.slice(0, -1);
+  paintDots();
+  document.getElementById('wrongMsg').classList.remove('show');
+}
+
+function paintDots() {
+  for (var i = 0; i < 4; i++) {
+    var d = document.getElementById('d' + i);
+    if (i < entered.length) d.classList.add('on');
+    else d.classList.remove('on');
+  }
+}
+
+function check() {
+  if (entered === CODE) {
+    unlock();
+  } else {
+    var row = document.getElementById('dotsRow');
+    row.classList.add('shake');
+    for (var i = 0; i < 4; i++) {
+      var d = document.getElementById('d' + i);
+      d.style.background = '#fb7185';
+      d.style.borderColor = '#fb7185';
+    }
+    document.getElementById('wrongMsg').classList.add('show');
+    setTimeout(function() {
+      row.classList.remove('shake');
+      for (var i = 0; i < 4; i++) {
+        var d = document.getElementById('d' + i);
+        d.style.background = '';
+        d.style.borderColor = '';
+      }
+      entered = '';
+      paintDots();
+    }, 650);
+  }
+}
+
+function unlock() {
+  confetti(80);
+  var bloom = document.getElementById('bloom');
+  bloom.classList.add('go');
+  setTimeout(function() {
+    document.getElementById('lock').classList.add('hide');
+    document.getElementById('site').classList.add('show');
+  }, 200);
+  setTimeout(function() {
+    document.getElementById('lock').style.display = 'none';
+    bloom.style.display = 'none';
+    startHearts();
+  }, 1400);
+}
+
+// hearts
+var HE = ['💖','💗','💕','🌸','✨','💫','🌷'];
+function startHearts() {
+  function make() {
+    var h = document.createElement('div');
+    h.className = 'h';
+    h.style.left = (Math.random() * 100) + 'vw';
+    h.style.fontSize = (.8 + Math.random() * 1) + 'rem';
+    h.style.animationDuration = (9 + Math.random() * 9) + 's';
+    h.style.animationDelay = (Math.random() * 3) + 's';
+    h.textContent = HE[Math.floor(Math.random() * HE.length)];
+    document.getElementById('hc').appendChild(h);
+    setTimeout(function(){ if(h.parentNode) h.parentNode.removeChild(h); }, 22000);
+  }
+  for (var i = 0; i < 5; i++) make();
+  setInterval(make, 1000);
+}
+
+// scroll reveal
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('vis');
+    if (e.target.id === 'reasons') {
+      var cards = document.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        (function(c,i){ setTimeout(function(){ c.classList.add('vis'); }, i * 110); })(cards[i], i);
+      }
+    }
+    var mis = document.querySelectorAll('.mi');
+    for (var i = 0; i < mis.length; i++) {
+      (function(m,i){ setTimeout(function(){ m.classList.add('vis'); }, i * 130); })(mis[i], i);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.label,.title,.body,#lcard,#reasons').forEach(function(el){ io.observe(el); });
+
+// wish
+function makeWish() {
+  confetti(150);
+  document.getElementById('wmsg').classList.add('show');
+  document.getElementById('cakeEmoji').textContent = '🎉';
+}
+
+// confetti
+function confetti(n) {
+  var colors = ['#f472b6','#a78bfa','#fbbf24','#34d399','#60a5fa','#f87171'];
+  for (var i = 0; i < n; i++) {
+    (function(i) {
+      setTimeout(function() {
+        var p = document.createElement('div');
+        p.className = 'cf';
+        var w = 6 + Math.random() * 8;
+        p.style.cssText = 'left:'+( Math.random()*100)+'vw;width:'+w+'px;height:'+w+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(2+Math.random()*2.5)+'s;';
+        document.body.appendChild(p);
+        setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 5000);
+      }, i * 16);
+    })(i);
+  }
+}
+
+// stars on lock
+var lockEl = document.getElementById('lock');
+for (var i = 0; i < 60; i++) {
+  var s = document.createElement('div');
+  s.className = 'star';
+  var sz = 1 + Math.random() * 2;
+  s.style.cssText = 'width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100)+'%;left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*4)+'s;animation-duration:'+(2+Math.random()*3)+'s;';
+  lockEl.appendChild(s);
+}
+</script>
+</body>
+</html>
